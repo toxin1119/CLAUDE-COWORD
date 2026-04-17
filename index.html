@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>115Q2-2: AI 數位管家新手訓練營</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #007E39;
+            --secondary-color: #2D6A4F;
+            --accent-color: #f59e0b;
+            --warning-color: #f59e0b;
+            --danger-color: #ef4444;
+            --success-color: #10b981;
+            --dark-bg: #1a1a2e;
+            --light-bg: #f8fafc;
+            --text-dark: #1e293b;
+            --text-light: #ffffff;
+            --border-color: #e2e8f0;
+            --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.12);
+        }
+
+        body {
+            font-family: 'Noto Sans TC', 'Microsoft JhengHei', sans-serif;
+            line-height: 1.8;
+            color: var(--text-dark);
+            background: #f8fafc;
+            background-image:
+                radial-gradient(at 0% 0%, hsla(145, 100%, 96%, 1) 0, transparent 50%),
+                radial-gradient(at 100% 0%, hsla(156, 100%, 94%, 1) 0, transparent 50%);
+            min-height: 100vh;
+            margin: 0;
+            padding: 0;
+        }
+
+        .app-container {
+            display: flex;
+            min-height: 100vh;
+            width: 100%;
+        }
+
+        /* Sidebar Styles */
+        #sidebar {
+            width: 320px;
+            background: rgba(26, 26, 46, 0.95);
+            backdrop-filter: blur(10px);
+            color: var(--text-light);
+            padding: 30px 0;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+            z-index: 50;
+            transition: transform 0.3s ease-in-out;
+            box-shadow: 10px 0 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .sidebar-header {
+            padding: 0 25px 30px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 20px;
+        }
+
+        .sidebar-header h2 {
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: #4ade80;
+            letter-spacing: 0.5px;
+        }
+
+        .sidebar-menu {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .sidebar-item {
+            padding: 15px 25px;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 500;
+            font-size: 1.05rem;
+            border-left: 4px solid transparent;
+        }
+
+        .sidebar-item:hover {
+            background-color: rgba(255, 255, 255, 0.05);
+            border-left-color: rgba(74, 222, 128, 0.5);
+        }
+
+        .sidebar-item.active {
+            background-color: var(--primary-color);
+            color: white;
+            font-weight: 700;
+            border-left-color: #4ade80;
+        }
+
+        /* Main Content Styles */
+        #main-content {
+            margin-left: 320px;
+            flex: 1;
+            padding: 40px;
+            width: calc(100% - 320px);
+        }
+
+        #content-display {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: var(--shadow-lg);
+            overflow: hidden;
+            min-height: 80vh;
+        }
+
+        /* Section Animation */
+        .lesson-section {
+            display: none;
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        .lesson-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Section Header */
+        .lesson-header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 50px 40px;
+            border-bottom: 5px solid var(--accent-color);
+        }
+
+        .lesson-header h2 {
+            font-size: 2.2em;
+            font-weight: 900;
+            margin-bottom: 15px;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Typography & Content */
+        .lesson-content {
+            padding: 40px;
+            font-size: 1.05rem;
+        }
+
+        .section-title {
+            color: var(--primary-color);
+            font-size: 1.8em;
+            margin: 40px 0 20px 0;
+            padding-bottom: 12px;
+            border-bottom: 3px solid var(--primary-color);
+            font-weight: 800;
+        }
+
+        .meta-tag {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 6px 16px;
+            border-radius: 9999px;
+            font-size: 0.9em;
+            backdrop-filter: blur(8px);
+            font-weight: 600;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            margin-right: 8px;
+            color: #f8fafc;
+        }
+
+        /* Code Block & Button */
+        .code-container {
+            position: relative;
+            margin: 20px 0;
+        }
+
+        .code-block {
+            background: #1e293b;
+            color: #f8fafc;
+            padding: 20px 25px 20px 20px;
+            border-radius: 12px;
+            overflow-x: auto;
+            margin: 0;
+            font-family: monospace;
+            font-size: 0.95em;
+            line-height: 1.7;
+            border: 1px solid #334155;
+            white-space: pre-wrap;
+        }
+
+        .copy-btn {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            padding: 6px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.85em;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .copy-btn:hover {
+            background: rgba(255, 255, 255, 0.25);
+        }
+
+        .copy-btn.copied {
+            background: var(--success-color);
+            border-color: var(--success-color);
+        }
+
+        /* Buttons & Alerts */
+        .quick-links {
+            background: var(--light-bg);
+            border-radius: 16px;
+            padding: 25px;
+            margin: 30px 0;
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            align-items: center;
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 24px;
+            background: white;
+            border-radius: 9999px;
+            border: 1px solid var(--border-color);
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+
+        .btn-pill:hover {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+            transform: translateY(-1px);
+        }
+
+        .alert {
+            padding: 20px;
+            border-radius: 12px;
+            margin: 20px 0;
+            border-left: 5px solid;
+            background: #fff;
+        }
+
+        .alert-success {
+            background: #ecfdf5;
+            border-color: var(--success-color);
+        }
+
+        .alert-warning {
+            background: #fffbeb;
+            border-color: var(--warning-color);
+        }
+
+        /* Mobile Adjustments */
+        #menu-toggle-btn {
+            display: none;
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 100;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 12px 18px;
+            border-radius: 12px;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+            font-weight: 700;
+        }
+
+        @media (max-width: 768px) {
+            #sidebar {
+                transform: translateX(-100%);
+                width: 300px;
+            }
+
+            #sidebar.open {
+                transform: translateX(0);
+            }
+
+            #main-content {
+                margin-left: 0;
+                width: 100%;
+                padding-top: 80px;
+                padding-left: 20px;
+                padding-right: 20px;
+            }
+
+            #menu-toggle-btn {
+                display: block;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <button id="menu-toggle-btn">選單</button>
+
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <nav id="sidebar">
+            <div class="sidebar-header">
+                <h2>115Q2-2<br>AI 數位管家新手訓練</h2>
+            </div>
+            <ul class="sidebar-menu">
+                <li class="sidebar-item active" onclick="showLesson('intro')"><span>💡</span> 第一階段：觀念破冰</li>
+                <li class="sidebar-item" onclick="showLesson('setup')"><span>🔒</span> 第二階段：安全工作區</li>
+                <li class="sidebar-item" onclick="showLesson('practice-files')"><span>📂</span> 任務一：檔案收納術</li>
+                <li class="sidebar-item" onclick="showLesson('practice-ocr')"><span>📝</span> 任務二：紙本轉電子</li>
+                <li class="sidebar-item" onclick="showLesson('practice-calendar')"><span>📅</span> 任務三：日曆提醒術</li>
+                <li class="sidebar-item" onclick="showLesson('skills-library')"><span>🧰</span> 技能工具庫：帶回家用</li>
+                <li class="sidebar-item" onclick="showLesson('advance')"><span>🚀</span> 第四階段：進階火力展示</li>
+            </ul>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main id="main-content">
+            <div id="content-display">
+                
+                <!-- 第一階段：觀念破冰 -->
+                <section id="intro" class="lesson-section active">
+                    <div class="lesson-header">
+                        <span class="meta-tag">破除舊思維</span>
+                        <h2>第一階段：從「查資料」到「幫我做」</h2>
+                        <p class="mt-2 opacity-90">建立你的 AI 老闆心態：學習如何將任務「交辦」出去。</p>
+                    </div>
+                    <div class="lesson-content">
+                        <div class="section-title">核心觀念介紹</div>
+                        <p class="mb-4">傳統的 AI（如 ChatGPT）是對話式的，它「告訴你怎麼做」；而 <strong>Claude Cowork</strong> 是一個真正能動手的代理人（Agent），它能「直接幫你做完」！</p>
+                        
+                        <div class="alert alert-success">
+                            <h3 class="font-bold text-green-800 text-lg mb-2">🎯 Cowork 兩大超能力</h3>
+                            <ul class="list-disc pl-5 text-green-900 space-y-2">
+                                <li><strong>主動執行：</strong>你只需給予目標（如：整理桌面），它會自動拆解步驟、規劃計畫並執行，不需你一對一引導。</li>
+                                <li><strong>本地環境：</strong>它在你的電腦上運行一個虛擬機（VM），直接讀取、編輯、移動或創建你指定資料夾內的檔案。</li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 第二階段：立刻就緒：打造專屬安全工作區 -->
+                <section id="setup" class="lesson-section">
+                    <div class="lesson-header">
+                        <span class="meta-tag">防護機制</span>
+                        <h2>第二階段：打造專屬安全工作區</h2>
+                        <p class="mt-2 opacity-90">實作你的沙盒 (Sandbox) 環境，讓 AI 發揮作用同時保障電腦安全。</p>
+                    </div>
+                    <div class="lesson-content">
+                        <div class="section-title">操作核心：最小權限原則</div>
+                        
+                        <p>為了保障隱私，Claude Cowork 採取「最小權限原則」。我們現在要在桌面上建立一個絕對安全的練習環境：</p>
+                        
+                        <div class="bg-gray-50 border border-gray-200 p-6 rounded-2xl my-6 shadow-sm">
+                            <h4 class="text-xl font-bold text-slate-800 mb-4 border-b pb-2">🛠️ 實機操作步驟</h4>
+                            <ol class="list-decimal list-inside space-y-4 text-slate-700 text-lg">
+                                <li>請在您的電腦桌面上建立一個由你命名的新資料夾，建議命名為 <strong><code>主管_AI訓練區</code></strong>。</li>
+                                <li>在 Claude Desktop 軟體上方分頁切換到 <strong>「Cowork (或 Tasks)」</strong>。</li>
+                                <li>手動勾選介面上的 <strong>「Work in a Folder」</strong> 並選擇剛剛建立的目錄。</li>
+                                <li>請選擇 <strong>「Always Allow (永久授權)」</strong>，以確保 AI 在這堂課中能無縫為您服務！</li>
+                            </ol>
+                        </div>
+
+                        <div class="alert alert-warning">
+                            <h3 class="font-bold text-yellow-800 text-lg mb-2">🛡️ 安全與風險強心針</h3>
+                            <p class="text-yellow-900">
+                                <strong>1. 刪除保護：</strong>未經您點擊視窗確認，AI 絕對不會永久刪除檔案。<br>
+                                <strong>2. 守護隱私：</strong>目前 AI 透過即時截圖操作電腦，處理極度敏感資訊與輸入密碼時，請讓 AI 暫時休息。<br>
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 第三階段任務一：自動化檔案收納術 -->
+                <section id="practice-files" class="lesson-section">
+                    <div class="lesson-header">
+                        <span class="meta-tag">實戰 Aha Moment!</span>
+                        <h2>任務一：自動化檔案收納術</h2>
+                        <p class="mt-2 opacity-90">體驗秒殺雜亂無章下載資料夾的神奇時刻。</p>
+                    </div>
+                    <div class="lesson-content">
+                        <div class="section-title">📦 下載實作素材</div>
+                        <p>這是一個模擬混雜了各種莫名其妙圖片、PDF與文件的壓縮包，請下載後解壓縮至您剛剛建立的「安全工作區」中。</p>
+                        
+                        <div class="quick-links">
+                            <a href="115Q2-2_練習素材包.zip" class="btn-pill" download>⬇️ 點此下載：115Q2-2 練習素材包.zip</a>
+                        </div>
+                        
+                        <div class="section-title mt-10">💬 交辦這項任務 !</div>
+                        <p>請將下方指令貼入您的 Claude Cowork 對話框，觀察它是如何像一個秘書一樣幫您把檔案歸位：</p>
+                        
+                        <div class="code-container">
+                            <button class="copy-btn" onclick="copyPrompt(this)">📋 複製</button>
+                            <div class="code-block">請幫我把這個資料夾裡的照片與 PDF、文件分門別類建不同的資料夾裝好。另外，請幫我把檔名模糊的圖片讀過後，改為看得懂的中文名稱。</div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 第三階段任務二：紙本資料秒變電子檔 -->
+                <section id="practice-ocr" class="lesson-section">
+                    <div class="lesson-header">
+                        <span class="meta-tag">進階生產力</span>
+                        <h2>任務二：紙本資料秒變電子檔</h2>
+                        <p class="mt-2 opacity-90">告別手動輸入文字，用 AI 的強大視覺能力轉換報表。</p>
+                    </div>
+                    <div class="lesson-content">
+                        <div class="section-title">📄 實境挑戰：簽到表數位化</div>
+                        <p>剛才下載的資料夾中有一張名為 <strong>handwritten_signin.png</strong> 的圖片，這是會議留下來的手寫簽到名單照。現在我們連同製表、統計一次發包給管家處理！</p>
+                        
+                        <div class="code-container mt-6">
+                            <button class="copy-btn" onclick="copyPrompt(this)">📋 複製</button>
+                            <div class="code-block">請幫我看那張簽到表的圖片(handwritten_signin.png)。
+第一步：辨識上面的名單文字，轉成一個乾淨的 Excel 檔，並在最下方加上統計總人數的公式。
+第二步：順便幫我產出一份這場會議的 Word 記錄大綱版型檔，並把總人數寫進去。</div>
+                        </div>
+
+                        <div class="bg-gray-50 p-5 mt-8 border-l-4 border-green-500 rounded-r-lg italic text-gray-600">
+                            💡 講師小提醒：此過程中你會看到它自己開啟 Excel (如果電腦有的話) 或是直接利用寫檔能力將 .xlsx 與 .docx 生成到您的資料夾中！這就是直接產出「專業成品 (Professional Outputs)」的能力。
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 第三階段任務三：會議待辦同步 Google 日曆 -->
+                <section id="practice-calendar" class="lesson-section">
+                    <div class="lesson-header">
+                        <span class="meta-tag">跨應用整合</span>
+                        <h2>任務三：會議待辦自動建立 Google 日曆提醒</h2>
+                        <p class="mt-2 opacity-90">讓 AI 讀懂會議記錄，自動幫你在 Google 日曆上建立每一項待辦與提醒。</p>
+                    </div>
+                    <div class="lesson-content">
+                        <div class="section-title">📅 情境說明</div>
+                        <p>剛才的練習素材包裡有一份 <strong>未命名文件.docx</strong>，這其實是 4/14 剛開完的 <strong>Q2 業務回顧會議紀錄</strong>。裡面有 7 項行動事項，每項都有負責人和截止日期（最近的就在 4/25！）。</p>
+                        <p class="mt-2">如果是以前，你得自己一條一條打開 Google 日曆，手動建立事件、設定提醒⋯⋯ 現在，我們直接交給管家搞定！</p>
+
+                        <div class="alert alert-warning mt-6">
+                            <h3 class="font-bold text-yellow-800 text-lg mb-2">⚠️ 操作前須知</h3>
+                            <p class="text-yellow-900">
+                                Claude Cowork 會透過瀏覽器幫你操作 Google 日曆，因此需要你的 <strong>Google 帳號已在瀏覽器上登入</strong>。<br>
+                                如果你手邊沒有 Google 帳號或公司限制存取，可以先觀摩講師示範即可。
+                            </p>
+                        </div>
+
+                        <div class="section-title mt-10">💬 一句話交辦！</div>
+                        <p>不用分步驟，也不用寫一堆規格。像跟同事說話一樣，一句話就夠了：</p>
+
+                        <div class="code-container mt-4">
+                            <button class="copy-btn" onclick="copyPrompt(this)">📋 複製</button>
+                            <div class="code-block">請讀一下資料夾裡的「未命名文件.docx」，把裡面所有待辦事項幫我建到 Google 日曆上，每個都設提前一天提醒。</div>
+                        </div>
+
+                        <div class="alert alert-success mt-6">
+                            <h3 class="font-bold text-green-800 text-lg mb-2">🎯 為什麼這麼短就夠了？</h3>
+                            <p class="text-green-900">
+                                Cowork 不是笨笨的機器人，它是一個聰明的 AI 管家。<br>
+                                它會<strong>自己判斷</strong>怎麼設定事件名稱、怎麼對應截止日、要不要寫備註。<br>
+                                你只需要講<strong>「要做什麼」</strong>就好，不用教它<strong>「怎麼做」</strong>！
+                            </p>
+                        </div>
+
+                        <div class="bg-gray-50 p-5 mt-8 border-l-4 border-green-500 rounded-r-lg italic text-gray-600">
+                            💡 講師小提醒：學員操作後可以請大家打開手機上的 Google 日曆 App，親眼看到剛才 AI 建立的事件已經出現了！這就是 Cowork 跨應用程式操作的威力。最近的截止日就在 4/25，明天就會收到提醒！
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 技能工具庫 -->
+                <section id="skills-library" class="lesson-section">
+                    <div class="lesson-header" style="background: linear-gradient(135deg, #1e3a5f, #2d6a4f); border-bottom: 5px solid #4ade80;">
+                        <span class="meta-tag">🎁 課後禮物</span>
+                        <h2>技能工具庫：帶回家直接用！</h2>
+                        <p class="mt-2 opacity-90">我們幫你做好了 6 個實用技能範本，下載後導入 Claude Desktop 就能反覆使用。</p>
+                    </div>
+                    <div class="lesson-content">
+
+                        <div class="section-title">🛠️ 先學會：Skill 是什麼？怎麼用？</div>
+                        <p>Skill 就是一份 <strong>「SOP 說明書」</strong>，你在 Claude Desktop 裡建好一個 Skill，以後只要打 <code>/技能名稱</code> 就能觸發，AI 會自動按照你設定的流程跑！</p>
+
+                        <div class="bg-gray-50 border border-gray-200 p-6 rounded-2xl my-6 shadow-sm">
+                            <h4 class="text-xl font-bold text-slate-800 mb-4 border-b pb-2">📝 三步驟建立你的專屬技能</h4>
+                            <ol class="list-decimal list-inside space-y-4 text-slate-700 text-lg">
+                                <li>
+                                    <strong>打開 Skill 建立介面</strong>：在 Claude Desktop 中找到 <strong>Skills</strong> 功能，點選 <strong>「+ 建立新技能」</strong>。
+                                </li>
+                                <li>
+                                    <strong>設定名稱與內容</strong>：
+                                    <ul class="list-disc pl-8 mt-2 text-base text-gray-600 space-y-1">
+                                        <li><strong>名稱</strong>：取一個簡短好記的名字（例：<code>報帳</code>、<code>名片</code>）</li>
+                                        <li><strong>指令內容</strong>：貼入 SOP 文字，說明觸發後要做什麼、格式規則是什麼</li>
+                                    </ul>
+                                </li>
+                                <li>
+                                    <strong>用 <code>/名稱</code> 一鍵觸發</strong>：以後在對話框輸入 <code>/報帳</code>，AI 就會自動載入那份 SOP 並按照規則執行！
+                                </li>
+                            </ol>
+                        </div>
+
+                        <div class="alert alert-success">
+                            <h3 class="font-bold text-green-800 text-lg mb-2">💡 核心觀念</h3>
+                            <p class="text-green-900">
+                                Skill = <strong>「教一次，用一輩子」</strong>。<br>
+                                你花 5 分鐘設定好一個 Skill，以後只要打 <code>/報帳</code>、<code>/名片</code>、<code>/追蹤信</code> 就能秒觸發，不用每次重複解釋 SOP！
+                            </p>
+                        </div>
+
+                        <div class="section-title mt-10">⬇️ 現成 SOP 範本下載</div>
+                        <p>以下 6 個 SOP 範本都已經幫你寫好了。下載後打開，<strong>複製內容 → 貼進「建立新技能」的指令欄位</strong>就能直接用：</p>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-6">
+                            <a href="skills/01_名片轉通訊錄.md" download class="block bg-white p-5 rounded-xl border border-gray-200 shadow-sm transition hover:shadow-md hover:border-green-400 no-underline">
+                                <div class="flex items-center gap-3 mb-2">
+                                    <div class="text-2xl">📸</div>
+                                    <code class="bg-green-100 text-green-800 px-2 py-1 rounded text-sm font-bold">/名片</code>
+                                </div>
+                                <h3 class="text-lg font-bold text-green-700 mb-1">名片 → 通訊錄</h3>
+                                <p class="text-gray-500 text-sm">拍名片照片，持續追加寫入公司通訊錄 Excel，內建防重複機制</p>
+                            </a>
+                            <a href="skills/02_會議紀錄轉追蹤信.md" download class="block bg-white p-5 rounded-xl border border-gray-200 shadow-sm transition hover:shadow-md hover:border-green-400 no-underline">
+                                <div class="flex items-center gap-3 mb-2">
+                                    <div class="text-2xl">📧</div>
+                                    <code class="bg-green-100 text-green-800 px-2 py-1 rounded text-sm font-bold">/追蹤信</code>
+                                </div>
+                                <h3 class="text-lg font-bold text-green-700 mb-1">會議紀錄 → 追蹤信</h3>
+                                <p class="text-gray-500 text-sm">讀會議紀錄，自動產出每位負責人的提醒 Email</p>
+                            </a>
+                            <a href="skills/03_多月報表異常摘要.md" download class="block bg-white p-5 rounded-xl border border-gray-200 shadow-sm transition hover:shadow-md hover:border-green-400 no-underline">
+                                <div class="flex items-center gap-3 mb-2">
+                                    <div class="text-2xl">📊</div>
+                                    <code class="bg-green-100 text-green-800 px-2 py-1 rounded text-sm font-bold">/主管摘要</code>
+                                </div>
+                                <h3 class="text-lg font-bold text-green-700 mb-1">多月報表 → 異常摘要</h3>
+                                <p class="text-gray-500 text-sm">多份報表交叉比對，秒出一頁 A4 主管摘要</p>
+                            </a>
+                            <a href="skills/04_發票照片轉報帳表.md" download class="block bg-white p-5 rounded-xl border border-gray-200 shadow-sm transition hover:shadow-md hover:border-green-400 no-underline">
+                                <div class="flex items-center gap-3 mb-2">
+                                    <div class="text-2xl">🧾</div>
+                                    <code class="bg-green-100 text-green-800 px-2 py-1 rounded text-sm font-bold">/報帳</code>
+                                </div>
+                                <h3 class="text-lg font-bold text-green-700 mb-1">發票照片 → 報帳表</h3>
+                                <p class="text-gray-500 text-sm">拍發票收據，持續追加整理到年度報帳總表，自動延續流水號</p>
+                            </a>
+                            <a href="skills/05_白板照轉專案進度表.md" download class="block bg-white p-5 rounded-xl border border-gray-200 shadow-sm transition hover:shadow-md hover:border-green-400 no-underline">
+                                <div class="flex items-center gap-3 mb-2">
+                                    <div class="text-2xl">📋</div>
+                                    <code class="bg-green-100 text-green-800 px-2 py-1 rounded text-sm font-bold">/白板</code>
+                                </div>
+                                <h3 class="text-lg font-bold text-green-700 mb-1">白板照 → 專案進度表</h3>
+                                <p class="text-gray-500 text-sm">白板潦草字跡秒變結構化 Excel 時程表</p>
+                            </a>
+                            <a href="skills/06_離職交接文件產生器.md" download class="block bg-white p-5 rounded-xl border border-gray-200 shadow-sm transition hover:shadow-md hover:border-green-400 no-underline">
+                                <div class="flex items-center gap-3 mb-2">
+                                    <div class="text-2xl">📁</div>
+                                    <code class="bg-green-100 text-green-800 px-2 py-1 rounded text-sm font-bold">/交接</code>
+                                </div>
+                                <h3 class="text-lg font-bold text-green-700 mb-1">資料夾 → 交接文件</h3>
+                                <p class="text-gray-500 text-sm">掃描工作資料夾，自動產出完整交接文件</p>
+                            </a>
+                        </div>
+
+                        <div class="bg-gray-50 p-5 mt-6 border-l-4 border-green-500 rounded-r-lg italic text-gray-600">
+                            💡 小秘訣：這些技能只是起點！你可以用記事本打開任何一個 .md 檔案來看它怎麼寫的，然後照樣改成你自己部門的 SOP。比如「每次收到客戶信件自動抽取訂單資訊」、「每週自動彙整進度報告」等等……想到什麼就做什麼！
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 第四階段：未來辦公藍圖與進階火力展示 -->
+                <section id="advance" class="lesson-section">
+                    <div class="lesson-header">
+                        <span class="meta-tag">開拓想像力</span>
+                        <h2>第四階段：未來辦公藍圖與進階展示</h2>
+                        <p class="mt-2 opacity-90">當你的手邊雜事被自動化後，AI 還能為大家做什麼？</p>
+                    </div>
+                    <div class="lesson-content">
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 my-8">
+                            
+                            <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm transition hover:shadow-md">
+                                <div class="text-3xl mb-3">📱</div>
+                                <h3 class="text-xl font-bold text-green-700 mb-2">遠端遙控 (Dispatch)</h3>
+                                <p class="text-gray-600">透過手機 App 配對電腦，人在外面也能遙控辦公室的電腦：「幫我把桌面 A 資料夾的合約轉成 PDF 並寄給客戶」。</p>
+                            </div>
+                            
+                            <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm transition hover:shadow-md">
+                                <div class="text-3xl mb-3">⏰</div>
+                                <h3 class="text-xl font-bold text-green-700 mb-2">定時排程 (Scheduled Tasks)</h3>
+                                <p class="text-gray-600">設定日常任務自動執行：「每週一到週五早上 9 點，蒐集科技新聞並產出一份 500 字摘要存入資料夾」。</p>
+                            </div>
+
+                            <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm transition hover:shadow-md">
+                                <div class="text-3xl mb-3">🧰</div>
+                                <h3 class="text-xl font-bold text-green-700 mb-2">技能庫 (Skills)</h3>
+                                <p class="text-gray-600">將公司的 SOP 與標準轉化為內部專屬的套件庫。未來只要呼叫 <code>/skill</code> 即可自動套用範本規則做事。</p>
+                            </div>
+                            
+                            <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm transition hover:shadow-md">
+                                <div class="text-3xl mb-3">📂</div>
+                                <h3 class="text-xl font-bold text-green-700 mb-2">特定專案 (Projects)</h3>
+                                <p class="text-gray-600">隔離不同大專案。專案具備獨立記憶，AI 只在該專案的框架內去理解你的對話與規則，不會跟其他庶務混淆。</p>
+                            </div>
+
+                        </div>
+                        
+                        <div class="text-center mt-12 py-8 border-t border-gray-200">
+                            <div class="text-2xl font-black text-gray-800 mb-4">"練習當一個管理者，而不是操作者。"</div>
+                            <p class="text-gray-600">恭喜完成本次 115Q2-2 教育訓練！明天上班就試試把第一件雜事指派給您的 AI 數位管家吧！</p>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Interactive Scripts -->
+    <script>
+        function showLesson(lessonId) {
+            // Hide all
+            document.querySelectorAll('.lesson-section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.sidebar-item').forEach(item => item.classList.remove('active'));
+            
+            // Show target
+            document.getElementById(lessonId).classList.add('active');
+            
+            // Activate corresponding sidebar item
+            event.currentTarget.classList.add('active');
+            
+            // Close sidebar on mobile
+            document.getElementById('sidebar').classList.remove('open');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Mobile menu toggle
+        document.getElementById('menu-toggle-btn').addEventListener('click', () => {
+            document.getElementById('sidebar').classList.toggle('open');
+        });
+
+        // Copy button function
+        function copyPrompt(btn) {
+            const codeBlock = btn.nextElementSibling;
+            const textToCopy = codeBlock.innerText;
+            
+            navigator.clipboard.writeText(textToCopy).then(() => {
+                const originalText = btn.innerHTML;
+                btn.innerHTML = '✅ 已複製';
+                btn.classList.add('copied');
+                setTimeout(() => {
+                    btn.innerHTML = originalText;
+                    btn.classList.remove('copied');
+                }, 2000);
+            }).catch(err => {
+                console.error('Failed to copy text: ', err);
+            });
+        }
+    </script>
+</body>
+</html>
