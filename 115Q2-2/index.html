@@ -361,10 +361,11 @@
                         <p class="mb-4">傳統的 AI（如 ChatGPT）是對話式的，它「告訴你怎麼做」；而 <strong>Claude Cowork</strong> 是一個真正能動手的代理人（Agent），它能「直接幫你做完」！</p>
                         
                         <div class="alert alert-success">
-                            <h3 class="font-bold text-green-800 text-lg mb-2">🎯 Cowork 兩大超能力</h3>
+                            <h3 class="font-bold text-green-800 text-lg mb-2">🎯 殺手級對比：為什麼不繼續用 ChatGPT？</h3>
                             <ul class="list-disc pl-5 text-green-900 space-y-2">
+                                <li><strong>Chat vs. Cowork：</strong>Chat 是「顧問」，你問它建議，還要自己複製貼上存檔；Cowork 是「助理」，直接在你的資料夾裡<strong>幫你讀檔、改檔、建新檔</strong>。<sup class="text-xs"><a href="#ref-1" class="text-blue-600 hover:text-blue-800 hover:underline">[註1]</a></sup></li>
+                                <li><strong>NotebookLM vs. Cowork：</strong>NotebookLM 是幫你「想」（查資料、做摘要）；Cowork 是幫你「做」（留下具體的 Excel、Word 等真實工作成果）。<sup class="text-xs"><a href="#ref-2" class="text-blue-600 hover:text-blue-800 hover:underline">[註2]</a></sup></li>
                                 <li><strong>主動執行：</strong>你只需給予目標（如：整理桌面），它會自動拆解步驟、規劃計畫並執行，不需你一對一引導。</li>
-                                <li><strong>本地環境：</strong>它在你的電腦上運行一個虛擬機（VM），直接讀取、編輯、移動或創建你指定資料夾內的檔案。</li>
                             </ul>
                         </div>
                     </div>
@@ -391,13 +392,25 @@
                                 <li>請選擇 <strong>「Always Allow (永久授權)」</strong>，以確保 AI 在這堂課中能無縫為您服務！</li>
                             </ol>
                         </div>
+                        
+                        <div class="my-6 text-center">
+                            <img src="https://cdn.prod.website-files.com/6889473510b50328dbb70ae6/6972a1d3d9f82138ceba7cb9_cowork-how-01.webp" alt="選擇授權資料夾介面示意圖" class="rounded-xl shadow-md border border-gray-200 mx-auto max-w-full h-auto" style="max-height: 400px;">
+                            <p class="text-gray-500 text-sm mt-2">▲ 介面示意：輸入專屬指令，並選定要讓它操作的資料夾</p>
+                        </div>
 
                         <div class="alert alert-warning">
-                            <h3 class="font-bold text-yellow-800 text-lg mb-2">🛡️ 安全與風險強心針</h3>
+                            <h3 class="font-bold text-yellow-800 text-lg mb-2">🛡️ 安全與風險強心針（安神丸）</h3>
                             <p class="text-yellow-900">
-                                <strong>1. 刪除保護：</strong>未經您點擊視窗確認，AI 絕對不會永久刪除檔案。<br>
-                                <strong>2. 守護隱私：</strong>目前 AI 透過即時截圖操作電腦，處理極度敏感資訊與輸入密碼時，請讓 AI 暫時休息。<br>
+                                很多人會擔心「AI 會不會亂翻我整台電腦？」答案是絕對不會！它有嚴格的安全機制<sup class="text-xs"><a href="#ref-1" class="text-blue-600 hover:text-blue-800 hover:underline">[註1]</a></sup>：<br>
+                                <strong>1. 沙盒隔離 (Sandbox)：</strong>Cowork 是在虛擬的隔離環境中執行，非常安全。<br>
+                                <strong>2. 明確授權：</strong>它「絕對無法」自動翻閱整台電腦，它<strong>只能看到你剛才拖曳進去授權的那個資料夾</strong>。<br>
+                                <strong>3. 刪除確認：</strong>只要牽涉到刪除檔案或覆蓋舊檔，未經你點擊視窗確認，AI 絕對不會自己亂動。
                             </p>
+                        </div>
+                        
+                        <div class="my-6 text-center">
+                            <img src="https://cdn.prod.website-files.com/6889473510b50328dbb70ae6/6972a1d40a6e040ed0666235_cowork-how-03.webp" alt="動作執行確認介面" class="rounded-xl shadow-md border border-gray-200 mx-auto max-w-full h-auto" style="max-height: 400px;">
+                            <p class="text-gray-500 text-sm mt-2">▲ 介面示意：任何重要或毀滅性動作（如刪除）前，皆會跳出確認視窗</p>
                         </div>
                     </div>
                 </section>
@@ -561,8 +574,33 @@
                             </p>
                         </div>
 
-                        <div class="section-title mt-10">⬇️ 現成 SOP 範本下載</div>
-                        <p>以下 6 個 SOP 範本都已經幫你寫好了。下載後打開，<strong>複製內容 → 貼進「建立新技能」的指令欄位</strong>就能直接用：</p>
+                        <div class="section-title mt-10">🛠️ 如何把技能安裝到你的管家大腦裡？</div>
+                        
+                        <div class="my-6 text-center">
+                            <img src="https://raymondhouch.com/wp-content/uploads/2026/03/plugin-skill-gpts-vs-skill-1-scaled-jpg.webp" alt="Skill 的模組化概念" class="rounded-xl shadow-md border border-gray-200 mx-auto max-w-full h-auto" style="max-height: 350px;">
+                            <p class="text-gray-500 text-sm mt-2">▲ 觀念示意：Skill 就像是一個個可以隨插即用的 SOP 指令包，比傳統的 GPTs 更輕量且可疊加 <span class="italic text-gray-400">(圖片來源：雷蒙)<a href="#ref-4" class="text-blue-600 hover:text-blue-800 hover:underline ml-1">[註4]</a></span></p>
+                        </div>
+                        
+                        <div class="bg-indigo-50 border border-indigo-100 p-6 rounded-2xl my-6">
+                            <h4 class="text-xl font-bold text-indigo-800 mb-4 border-b border-indigo-200 pb-2">📂 操作步驟：複製貼上，30秒搞定</h4>
+                            <ol class="list-decimal list-inside space-y-3 text-indigo-900 text-lg">
+                                <li>點擊下方你想要的工具卡片，下載附檔名為 <code>.md</code> 的檔案。</li>
+                                <li>用電腦內建的<strong>記事本</strong>（或文字編輯器）打開它，<strong>全選並複製</strong>裡面的所有文字。</li>
+                                <li>回到 Claude Desktop 軟體，點擊右上角或左側欄找到 <strong>Skills (技能)</strong> 選單。</li>
+                                <li>點擊 <strong>+ Create New Skill (建立新技能)</strong>。</li>
+                                <li>將你剛剛複製的文字，完整<strong>拖曳或貼入到指令欄位</strong>，儲存！</li>
+                            </ol>
+                            
+                            <h4 class="text-xl font-bold text-indigo-800 mt-8 mb-4 border-b border-indigo-200 pb-2">✨ 如何開始使用它？</h4>
+                            <p class="text-indigo-900 text-lg mb-2">以後每次交辦任務，你不需要再重寫一堆規則，只要使用斜線快捷鍵：</p>
+                            <ul class="list-none space-y-2 text-indigo-900 text-lg pl-4 border-l-4 border-indigo-400">
+                                <li>👉 在對話框輸入斜線 <strong><code>/</code></strong> 就會跳出選單，點選你建好的技能（例如 <strong><code>/報帳</code></strong>）。</li>
+                                <li>👉 接著拖入發票照片並按下 Enter，Claude 就會自動調用那個 SOP 幫你完美做事！</li>
+                            </ul>
+                        </div>
+
+                        <div class="section-title mt-12">⬇️ 現成 SOP 範本下載</div>
+                        <p>以下 8 個實務上最常用的 SOP 範本都已經寫好了，立刻下載來試試看：</p>
 
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-6">
                             <a href="skills/01_名片轉通訊錄.md" download class="block bg-white p-5 rounded-xl border border-gray-200 shadow-sm transition hover:shadow-md hover:border-green-400 no-underline">
@@ -613,6 +651,22 @@
                                 <h3 class="text-lg font-bold text-green-700 mb-1">資料夾 → 交接文件</h3>
                                 <p class="text-gray-500 text-sm">掃描工作資料夾，自動產出完整交接文件</p>
                             </a>
+                            <a href="skills/07_歷史報價單轉新報價.md" download class="block bg-white p-5 rounded-xl border border-gray-200 shadow-sm transition hover:shadow-md hover:border-green-400 no-underline">
+                                <div class="flex items-center gap-3 mb-2">
+                                    <div class="text-2xl">💰</div>
+                                    <code class="bg-green-100 text-green-800 px-2 py-1 rounded text-sm font-bold">/報價</code>
+                                </div>
+                                <h3 class="text-lg font-bold text-green-700 mb-1">歷史報價單 → 新報價</h3>
+                                <p class="text-gray-500 text-sm">參考舊報價單與新對話，自動產出保留原格式的新報價 Excel</p>
+                            </a>
+                            <a href="skills/08_LINE對話結案與分工.md" download class="block bg-white p-5 rounded-xl border border-gray-200 shadow-sm transition hover:shadow-md hover:border-green-400 no-underline">
+                                <div class="flex items-center gap-3 mb-2">
+                                    <div class="text-2xl">💬</div>
+                                    <code class="bg-green-100 text-green-800 px-2 py-1 rounded text-sm font-bold">/LINE總結</code>
+                                </div>
+                                <h3 class="text-lg font-bold text-green-700 mb-1">LINE 紀錄 → 待辦清單</h3>
+                                <p class="text-gray-500 text-sm">匯出 LINE .txt 紀錄，秒過濾廢話，精煉成 Word 會議總結與分工</p>
+                            </a>
                         </div>
 
                         <div class="bg-gray-50 p-5 mt-6 border-l-4 border-green-500 rounded-r-lg italic text-gray-600">
@@ -639,6 +693,18 @@
                             </div>
                             
                             <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm transition hover:shadow-md">
+                                <div class="text-3xl mb-3">🔗</div>
+                                <h3 class="text-xl font-bold text-green-700 mb-2">外部系統串接 (Connectors)</h3>
+                                <p class="text-gray-600">Cowork 不只吃本地檔案，還能外掛 Google Drive、Notion 或 Slack：「幫我把 Slack 剛討論完的結論，寫進 Notion 專案裡！」</p>
+                            </div>
+                            
+                            <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm transition hover:shadow-md">
+                                <div class="text-3xl mb-3">💬</div>
+                                <h3 class="text-xl font-bold text-green-700 mb-2">破解 LINE 封閉系統的神招</h3>
+                                <p class="text-gray-600">雖然 LINE 無法直接串接，但只要善用：<strong>「右上角匯出 txt 聊天紀錄」 → 丟進 Cowork 資料夾</strong>，一樣能一秒總結群組分工！</p>
+                            </div>
+                            
+                            <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm transition hover:shadow-md">
                                 <div class="text-3xl mb-3">⏰</div>
                                 <h3 class="text-xl font-bold text-green-700 mb-2">定時排程 (Scheduled Tasks)</h3>
                                 <p class="text-gray-600">設定日常任務自動執行：「每週一到週五早上 9 點，蒐集科技新聞並產出一份 500 字摘要存入資料夾」。</p>
@@ -661,6 +727,33 @@
                         <div class="text-center mt-12 py-8 border-t border-gray-200">
                             <div class="text-2xl font-black text-gray-800 mb-4">"練習當一個管理者，而不是操作者。"</div>
                             <p class="text-gray-600">恭喜完成本次 115Q2-2 教育訓練！明天上班就試試把第一件雜事指派給您的 AI 數位管家吧！</p>
+                        </div>
+
+                        <!-- 參考資料與重點延伸 (於第四階段尾端顯示) -->
+                        <div class="mt-12 p-8 bg-gray-50 rounded-xl border border-gray-200 text-sm text-gray-600 shadow-inner">
+                            <h4 class="text-lg font-bold text-gray-800 mb-4 border-b border-gray-300 pb-2">📚 參考資料與重點延伸</h4>
+                            <ul class="space-y-4">
+                                <li id="ref-1" class="transition duration-500 rounded p-2">
+                                    <span class="font-bold text-blue-700">[註1] RAR 設計攻略 Riven：</span><br>
+                                    <a href="https://rar.design/posts/claude-cowork" target="_blank" class="text-blue-500 hover:underline">Claude Cowork 完整教學：功能介紹、設定步驟與實際應用</a>
+                                    <p class="text-gray-500 mt-1">💡 本教材引用其：<span class="bg-gray-200 px-1 rounded">Chat vs Cowork 觀念</span> 與 <span class="bg-gray-200 px-1 rounded">安神丸資安防護邏輯</span></p>
+                                </li>
+                                <li id="ref-2" class="transition duration-500 rounded p-2">
+                                    <span class="font-bold text-blue-700">[註2] 雷蒙 數字工作與生活：</span><br>
+                                    <a href="https://raymondhouch.com/lifehacker/digital-workflow/claude-cowork-vs-notebooklm-vs-code/" target="_blank" class="text-blue-500 hover:underline">Claude Cowork 更好用了？它跟 NotebookLM 差在哪？</a>
+                                    <p class="text-gray-500 mt-1">💡 本教材引用其：<span class="bg-gray-200 px-1 rounded">NotebookLM 幫想想 vs Cowork 幫做做</span> 觀念</p>
+                                </li>
+                                <li id="ref-3" class="transition duration-500 rounded p-2">
+                                    <span class="font-bold text-blue-700">[註3] 推薦課後影片 / Papaya 電腦教室：</span><br>
+                                    <a href="https://www.youtube.com/watch?v=_cVTzXvb7xs" target="_blank" class="text-blue-500 hover:underline">被徹底解放能力！Claude 電腦版重大更新 (Cowork)</a>
+                                    <p class="text-gray-500 mt-1">💡 含豐富的情境動畫故事，非常適合推薦給初學同仁觀賞。</p>
+                                </li>
+                                <li id="ref-4" class="transition duration-500 rounded p-2">
+                                    <span class="font-bold text-blue-700">[註4] 雷蒙 數字工作與生活：</span><br>
+                                    <a href="https://raymondhouch.com/lifehacker/digital-workflow/claude-code-skill/" target="_blank" class="text-blue-500 hover:underline">Claude Code 的 CLAUDE.md 和 SKILL 教學</a>
+                                    <p class="text-gray-500 mt-1">💡 本教材引用其：<span class="bg-gray-200 px-1 rounded">Skill 模組化觀念圖解</span></p>
+                                </li>
+                            </ul>
                         </div>
                     </div>
                 </section>
@@ -709,6 +802,30 @@
                 console.error('Failed to copy text: ', err);
             });
         }
+
+        // Intercept footnote link clicks to jump to `#advance` section and scroll to the ref
+        document.querySelectorAll('a[href^="#ref-"]').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const refId = this.getAttribute('href').substring(1);
+                
+                // Trigger the #advance tab via its sidebar button so styling applies correctly
+                const advanceTabBtn = document.querySelector('[onclick="showLesson(\'advance\')"]');
+                if (advanceTabBtn) {
+                    advanceTabBtn.click();
+                }
+
+                // Wait for DOM to render the new active section, then scroll
+                setTimeout(() => {
+                    const refElement = document.getElementById(refId);
+                    if (refElement) {
+                        refElement.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                        refElement.classList.add('bg-yellow-100');
+                        setTimeout(() => refElement.classList.remove('bg-yellow-100'), 2500);
+                    }
+                }, 150);
+            });
+        });
     </script>
 </body>
 </html>
