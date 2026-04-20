@@ -338,7 +338,8 @@
                 <li class="sidebar-item" onclick="showLesson('setup')"><span>🔒</span> 第二階段：安全工作區</li>
                 <li class="sidebar-item" onclick="showLesson('practice-files')"><span>📂</span> 任務一：檔案收納術</li>
                 <li class="sidebar-item" onclick="showLesson('practice-ocr')"><span>📝</span> 任務二：紙本轉電子</li>
-                <li class="sidebar-item" onclick="showLesson('practice-calendar')"><span>📅</span> 任務三：日曆提醒術</li>
+                <li class="sidebar-item" onclick="showLesson('practice-form')"><span>🧾</span> 任務三：套表自動化</li>
+                <li class="sidebar-item" onclick="showLesson('practice-calendar')"><span>📅</span> 任務四：日曆提醒術</li>
                 <li class="sidebar-item" onclick="showLesson('skills-library')"><span>🧰</span> 技能工具庫：帶回家用</li>
                 <li class="sidebar-item" onclick="showLesson('advance')"><span>🚀</span> 第四階段：進階火力展示</li>
             </ul>
@@ -450,11 +451,39 @@
                     </div>
                 </section>
 
-                <!-- 第三階段任務三：會議待辦同步 Google 日曆 -->
+                <!-- 第三階段任務三：發票直出請款單 -->
+                <section id="practice-form" class="lesson-section">
+                    <div class="lesson-header">
+                        <span class="meta-tag">自動填單</span>
+                        <h2>任務三：套表自動化——發票直出請款單</h2>
+                        <p class="mt-2 opacity-90">AI 不是只會做新表格，它還能幫你完美填寫公司既有的死板模板！</p>
+                    </div>
+                    <div class="lesson-content">
+                        <div class="section-title">🧾 情境說明</div>
+                        <p>報帳最痛苦的不是算錢，而是要把發票上的數字「手動填入公司規定的表格」。在 <code>data</code> 資料夾中有一份公司標準的 <strong>請款單.xlsx</strong> 空白模板，練習素材包裡則有一份真實的收據 PDF。</p>
+                        <p class="mt-2 text-red-600 font-bold">這是很多人一直以為 AI 做不到的魔法：把數據填進舊表格裡，且不能破壞格式！</p>
+
+                        <div class="section-title mt-10">💬 一句話交辦！</div>
+                        <p>像交代新進行政助理一樣，把發票跟空白單子給它：</p>
+
+                        <div class="code-container mt-4">
+                            <button class="copy-btn" onclick="copyPrompt(this)">📋 複製</button>
+                            <div class="code-block">請看資料夾中的收據檔案（receipt_0401.pdf），並幫我打開 `data` 裡面的 `請款單.xlsx`。
+幫我把收據上的日期、消費品項、總金額，正確填入這份空白請款單中的相對應欄位。
+請維持原本請款單的排版與格式不要破壞，填好後存成一份新檔案「0401_文具請款.xlsx」給我。</div>
+                        </div>
+
+                        <div class="bg-gray-50 p-5 mt-8 border-l-4 border-green-500 rounded-r-lg italic text-gray-600">
+                            💡 講師小提醒：請學員打開生成的 Excel 檔，讓他們看看所有的框線、字體、甚至是原本的表頭結構都完好無缺！這個「保留原廠格式」的填單能力，是行政自動化最強大的武器。
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 第三階段任務四：會議待辦同步 Google 日曆 -->
                 <section id="practice-calendar" class="lesson-section">
                     <div class="lesson-header">
                         <span class="meta-tag">跨應用整合</span>
-                        <h2>任務三：會議待辦自動建立 Google 日曆提醒</h2>
+                        <h2>任務四：會議待辦自動建立 Google 日曆提醒</h2>
                         <p class="mt-2 opacity-90">讓 AI 讀懂會議記錄，自動幫你在 Google 日曆上建立每一項待辦與提醒。</p>
                     </div>
                     <div class="lesson-content">
